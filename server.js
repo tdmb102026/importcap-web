@@ -220,10 +220,10 @@ app.get("/admin/api/resumen", auth, (req, res) => {
 app.post("/admin/api/probar", auth, (req, res) => { avisar({ title: "🔔 Notificaciones activadas", body: "Así te avisaremos cada pedido nuevo.", url: "/admin" }).finally(() => res.json({ ok: true })); });
 const ESTADOS = ["nuevo", "pagado", "despachado", "cancelado"];
 // enlaces de cobro de Deuna por monto, editables desde el panel
-const ENL_F = path.join(DATA, "enlaces.json"), MONTOS = ["5", "45", "50", "90", "95", "185"], VIGENCIA_DIAS = 30;
+const ENL_F = path.join(DATA, "enlaces.json"), MONTOS = ["5", "49.99", "59.99"], VIGENCIA_DIAS = 30;
 // montos que se muestran en el panel: los fijos más cualquier otro que fer haya agregado
 const montosPanel = e => [...new Set(MONTOS.concat(Object.keys(e)))].sort((a, b) => a - b);
-const NOTA_MONTO = { "5": "reserva contra entrega", "45": "volqueta, bulldozer o tractor", "50": "excavadora", "90": "dos de $45", "95": "excavadora + uno de $45", "135": "los tres de $45", "140": "excavadora + dos de $45", "185": "combo de los 4" };
+const NOTA_MONTO = { "5": "reserva contra entrega", "49.99": "volqueta, bulldozer o tractor", "59.99": "excavadora", "45": "volqueta, bulldozer o tractor", "50": "excavadora", "90": "dos de $45", "95": "excavadora + uno de $45", "135": "los tres de $45", "140": "excavadora + dos de $45", "185": "combo de los 4" };
 // la primera vez arranca con los enlaces que fer mandó el 12 de noviembre
 if (!fs.existsSync(ENL_F)) fs.writeFileSync(ENL_F, JSON.stringify({
   "5": { url: "https://pagar.deuna.app/H92p/U2FsdGVkX1+znLHfONc/b3rlDu3w20x6Wrj5UXo3JWvhNKzmTvATNoakXBscTqWzb0Dv1qmDEQi3HCtjjdL4Il6F2EtB1LRmCWzskEVdTTv3/7VsRIOfaFCec11WV7lBCE5Nok/T0K9LdMS3JHS13w==", fecha: "2026-11-13T00:20:00Z" },
@@ -339,7 +339,7 @@ function enlacesHTML() {
     return `<label class="row" style="display:block"><b>$${m}</b> ${NOTA_MONTO[m] ? "(" + NOTA_MONTO[m] + ")" : ""} · ${estado}${x ? ' <span class="muted" style="font-size:12px">· escribe - para quitarlo</span>' : ""}
 <textarea name="m${m}" rows="2" placeholder="Pega aquí el mensaje o enlace de Deuna de $${m}" style="width:100%;margin-top:6px;padding:10px;border-radius:10px;border:1px solid #2a4433;background:#0c1a10;color:#f4f1e8;font-size:15px"></textarea></label>`; };
   // ventana plegada: solo se abre al tocarla, o sola si algún enlace de $5, $45 o $50 falta o vence en menos de 3 días
-  const urgente = ["5", "45", "50"].some(m => !e[m] || Date.parse(e[m].fecha) + VIGENCIA_DIAS * 864e5 - Date.now() < 3 * 864e5);
+  const urgente = ["5", "49.99", "59.99"].some(m => !e[m] || Date.parse(e[m].fecha) + VIGENCIA_DIAS * 864e5 - Date.now() < 3 * 864e5);
   return `<details class="card" id="enlaces"${urgente ? " open" : ""}><summary style="cursor:pointer;font-weight:700">💳 Enlaces de cobro Deuna ${urgente ? '<span class="no">· revisa, hay uno por vencer o sin poner</span>' : '<span class="muted" style="font-weight:400">· toca para actualizar</span>'}</summary><form method="post" action="/admin/enlaces"><p class="muted" style="margin:4px 0 0">Pega el mensaje completo que te da Deuna, yo saco el enlace. Deja vacío para no cambiarlo. Se dejan de usar a los ${VIGENCIA_DIAS} días.</p>
 ${montosPanel(e).map(fila).join("")}
 <label class="row" style="display:block"><b>➕ Otro monto</b> <span class="muted">(por ejemplo 135 o 140 para pedidos de 3 o 4 juguetes)</span>

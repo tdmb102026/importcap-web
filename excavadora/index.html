@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Excavadora RC 11 canales · $50 envío incluido · Importcap</title>
+<title>Excavadora RC 11 canales · $59.99 envío incluido · Importcap</title>
 <meta name="description" content="Excavadora a control remoto de 11 canales, cuchara metálica, luces y sonido. Pídela en 1 minuto sin chatear. Envíos a todo Ecuador desde Ambato.">
 <link rel="canonical" href="https://importcap.squadraec.com/excavadora/">
 <meta property="og:type" content="product">
 <meta property="og:url" content="https://importcap.squadraec.com/excavadora/">
-<meta property="og:title" content="Excavadora RC 11 canales · $50 envío incluido · Importcap">
+<meta property="og:title" content="Excavadora RC 11 canales · $59.99 envío incluido · Importcap">
 <meta property="og:description" content="No es otro carrito. Es maquinaria a escala. Pídela en 1 minuto, envíos a todo Ecuador.">
 <meta property="og:image" content="https://importcap.squadraec.com/excavadora/img/og.jpg">
 <meta name="theme-color" content="#0c1a10">
@@ -381,9 +381,9 @@ body.solo #pedido{padding-top:18px}
   <h1 style="margin-top:8px">No es otro carrito. <span class="hl">Es maquinaria a escala.</span></h1>
   <p class="muted">Cava, levanta, gira y descarga como una de verdad. Tu hijo la maneja con un control de 11 canales, un botón para cada movimiento.</p>
 
-  <span class="bf" id="bfHero" hidden>BLACK FRIDAY</span>
+  <span class="bf" id="bfHero" hidden>NAVIDAD</span>
   <div class="antes" id="antesWrap" hidden>Precio normal <s id="antesHero"></s></div>
-  <div class="price"><b id="precioHero">$50</b></div>
+  <div class="price"><b id="precioHero">$59.99</b></div>
   <p style="margin:0 0 16px" class="muted" id="envioHero"></p>
   <div class="reloj" id="relojHero" hidden></div>
   <div class="regalo" id="regaloHero" hidden></div>
@@ -568,7 +568,7 @@ body.solo #pedido{padding-top:18px}
 
 <div class="sticky" id="sticky"><div class="in">
   <img src="img/estudio.jpg" alt="">
-  <div class="t"><b>Excavadora RC 11 canales</b><span id="stickyPrice">$50</span><em id="stickyCuenta" hidden></em><em id="stickyReloj" hidden></em><em class="rg" id="stickyRegalo" hidden></em></div>
+  <div class="t"><b>Excavadora RC 11 canales</b><span id="stickyPrice">$59.99</span><em id="stickyCuenta" hidden></em><em id="stickyReloj" hidden></em><em class="rg" id="stickyRegalo" hidden></em></div>
   <a class="cta" href="#pedido">Pedir ahora</a>
 </div></div>
 
@@ -665,19 +665,19 @@ body.solo #pedido{padding-top:18px}
 const CONFIG = {
   whatsapp: "593968428316",
   productos: [
-    { id: "excavadora", nombre: "Excavadora RC 11 canales", corto: "Excavadora", precio: 50, antes: 65, specs: "11 canales · gira 680° · luces y sonido", fotos: ["img/estudio.jpg", "../img/excavadora-1.jpg", "img/excava.jpg"] },
-    { id: "volqueta", nombre: "Volqueta RC", corto: "Volqueta", precio: 45, antes: 55, specs: "Volteo real · batería recargable", fotos: ["../img/volquete-1.jpg", "../img/volquete-2.jpg", "../img/volquete-3.jpg"] },
-    { id: "bulldozer", nombre: "Bulldozer RC", corto: "Bulldozer", precio: 45, antes: 55, specs: "9 canales · aleación · luces y sonido", fotos: ["../img/topadora-2.jpg", "../img/topadora-1.jpg", "../img/topadora-3.jpg"] },
-    { id: "tractor", nombre: "Tractor cargador RC", corto: "Tractor cargador", precio: 45, antes: 55, specs: "Pala que sube y baja · aleación", fotos: ["../img/pala-2.jpg", "../img/pala-1.jpg", "../img/pala-4.jpg"] }
+    { id: "excavadora", nombre: "Excavadora RC 11 canales", corto: "Excavadora", precio: 59.99, antes: 70, specs: "11 canales · gira 680° · luces y sonido", fotos: ["img/estudio.jpg", "../img/excavadora-1.jpg", "img/excava.jpg"] },
+    { id: "volqueta", nombre: "Volqueta RC", corto: "Volqueta", precio: 49.99, antes: 55, specs: "Volteo real · batería recargable", fotos: ["../img/volquete-1.jpg", "../img/volquete-2.jpg", "../img/volquete-3.jpg"] },
+    { id: "bulldozer", nombre: "Bulldozer RC", corto: "Bulldozer", precio: 49.99, antes: 55, specs: "9 canales · aleación · luces y sonido", fotos: ["../img/topadora-2.jpg", "../img/topadora-1.jpg", "../img/topadora-3.jpg"] },
+    { id: "tractor", nombre: "Tractor cargador RC", corto: "Tractor cargador", precio: 49.99, antes: 55, specs: "Pala que sube y baja · aleación", fotos: ["../img/pala-2.jpg", "../img/pala-1.jpg", "../img/pala-4.jpg"] }
   ],
   maxCantidad: 10,
   // regalo por pedir rápido: cada visitante tiene sus propios minutos desde que entra por primera vez (no se reinician al volver).
   // regalo: "" = apagado. soloExcavadora: true = el regalo solo aplica si el pedido incluye la excavadora
   // precio por tiempo: cada visitante tiene "minutos" desde su primera visita para pedir a "precio"; después vale "antes" (precio normal).
   // productos: ids a los que aplica. minutos: 0 = apagado
-  precioReloj: { minutos: 60, productos: ["excavadora"] },
+  precioReloj: { minutos: 0, productos: ["excavadora"] },
   regaloRapido: { regalo: "stickers de la colección Importcap", minutos: 30, soloExcavadora: false },
-  oferta: { activa: true, nombre: "Black Friday", hasta: "2026-11-29T23:59:59-05:00" }, // sello de oferta + cuenta regresiva hasta esa fecha (hora de Ecuador). Al pasar la fecha la cuenta y los sellos se ocultan solos
+  oferta: { activa: true, nombre: "Navidad", emoji: "🎄", hasta: "2026-12-24T23:59:59-05:00" }, // sello de oferta + cuenta regresiva hasta esa fecha (hora de Ecuador). Al pasar la fecha la cuenta y los sellos se ocultan solos
   precioAntes: null,                       // ej. 60 para mostrar $60 tachado (solo si es real)
   envio: { costo: 0, texto: "Envío incluido a todo Ecuador. Te llega en 1 día, máximo 2." }, // costo: 0 = incluido
   // enlace para ventas fuera de Ecuador: /excavadora/?int · envio: costo fijo en USD, o null = se cotiza por WhatsApp
@@ -694,8 +694,6 @@ const CONFIG = {
       cuenta: { banco: "Banco Pichincha", tipo: "de ahorros", numero: "2207286479", titular: "Fernando Benítez", cedula: "1804770830" },
       // enlaces de cobro con monto fijo: se usan si el monto coincide y no ha pasado la fecha "hasta"; si no, se usa el enlace general de arriba
       enlaces: [
-        { monto: 50, hasta: "2026-12-11", url: "https://pagar.deuna.app/H92p/U2FsdGVkX1+sbLWtaJ61ov9SUfUinkel8/++9D50lLDWUIBy3YUiHLleIgsBWHDldYPD2qPea+MaEo7DajONopyEHTpuYhaD6zYLP6n0J0oZVT6+iL9jewysnIMn2b/nHOUtE8ihasmR6idncD1STg==" },
-        { monto: 45, hasta: "2026-12-11", url: "https://pagar.deuna.app/H92p/U2FsdGVkX188AwmzjN8DClNQD8pemTQkTtrY0Ivk5/f7HO9TYb/v4HAKTUluyASIU2N8fmF9V0w0UdV7wj8A4OcCqY7DGLWd5ztGMpyDXEkpNQ6pp9Q414AbVS0/1oCwjZfVA5S4KPm7Bb/GsDeHdA==" },
         { monto: 5, hasta: "2026-12-11", url: "https://pagar.deuna.app/H92p/U2FsdGVkX1+znLHfONc/b3rlDu3w20x6Wrj5UXo3JWvhNKzmTvATNoakXBscTqWzb0Dv1qmDEQi3HCtjjdL4Il6F2EtB1LRmCWzskEVdTTv3/7VsRIOfaFCec11WV7lBCE5Nok/T0K9LdMS3JHS13w==" }
       ] }, // datos para transferir desde cualquier banco   // qr: "img/deuna-qr.png" · link: enlace de cobro de Deuna
     contraEntrega: { activo: true, anticipo: 5 }  // anticipo por Deuna para reservar (0 = sin anticipo)
@@ -767,7 +765,7 @@ if (CONFIG.oferta && CONFIG.oferta.hasta && Date.now() > Date.parse(CONFIG.ofert
 if (CONFIG.oferta && CONFIG.oferta.activa) {
   const n = CONFIG.oferta.nombre;
   $("#topbar").classList.add("negro");
-  $("#topbar").innerHTML = `🖤 <b>${n.toUpperCase()}</b> · Precios especiales en toda la colección · Envío incluido`;
+  $("#topbar").innerHTML = `${CONFIG.oferta.emoji || "🖤"} <b>${n.toUpperCase()}</b> · Precios especiales en toda la colección · Envío incluido`;
   $("#bfHero").hidden = false; $("#bfHero").textContent = n.toUpperCase();
   const fin = Date.parse(CONFIG.oferta.hasta || "");
   if (fin) {
@@ -784,7 +782,7 @@ if (CONFIG.oferta && CONFIG.oferta.activa) {
       $("#cuentaPedido").innerHTML = `<span class="ct">⏰ Precio de ${n} hasta el ${dia}, 23:59</span>${cd}`;
       const corto = (d ? d + "d " : "") + `${dd(h)}:${dd(m)}:${dd(sg)}`;
       $("#stickyCuenta").textContent = `⏰ Termina en ${corto}`;
-      if (!INTL) $("#topbar").innerHTML = `🖤 <b>${n.toUpperCase()}</b> · Termina en <b>${corto}</b> · Envío incluido`;
+      if (!INTL) $("#topbar").innerHTML = `${CONFIG.oferta.emoji || "🖤"} <b>${n.toUpperCase()}</b> · Termina en <b>${corto}</b> · Envío incluido`;
     };
     const iv = setInterval(tic, 1000); tic();
   }
@@ -940,9 +938,9 @@ const payId = () => { const x = $("#pays input:checked"); return x ? x.dataset.i
 $("#pays").addEventListener("change", () => total());
 function calc(){
   const items = PRODS.filter(p => qty[p.id]).map(p => ({ ...p, n: qty[p.id] }));
-  const sub = items.reduce((a, p) => a + p.precio * p.n, 0);
+  const sub = Math.round(items.reduce((a, p) => a + p.precio * p.n, 0) * 100) / 100;
   const env = INTL ? (CONFIG.internacional.envio || 0) : (CONFIG.envio.costo || 0);
-  const tot = sub + env, id = payId();
+  const tot = Math.round((sub + env) * 100) / 100, id = payId();
   const ahora = id === "deuna" ? tot : Math.min(ANT, tot);
   return { items, sub, env, tot, cant: items.reduce((a, p) => a + p.n, 0), ahora, alRecibir: tot - ahora, pago: id, intl: INTL, envCotiza: INTL && CONFIG.internacional.envio == null };
 }
