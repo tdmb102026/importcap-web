@@ -247,7 +247,8 @@ function revisarVencimientos() {
   }
   if (cambio) fs.writeFileSync(ENL_F, JSON.stringify(e));
 }
-setInterval(revisarVencimientos, 60 * 60 * 1000); setTimeout(revisarVencimientos, 60 * 1000);
+// enlaces de cobro por monto: apagados a pedido de fer (05/12/2026). Para volver: descomentar
+// setInterval(revisarVencimientos, 60 * 60 * 1000); setTimeout(revisarVencimientos, 60 * 1000);
 
 app.post("/admin/enlaces", auth, express.urlencoded({ extended: false, limit: "10kb" }), (req, res) => {
   const e = leerJSON(ENL_F, {});
@@ -398,7 +399,6 @@ app.get("/admin", auth, (req, res) => {
 <main style="max-width:none">${req.query.enlaces ? '<div class="card" id="guardado" style="border-color:#d2ff3c;padding:10px 14px">✓ Enlaces guardados. La página ya usa los nuevos.</div>' : ""}<div class="tabla"><table><thead><tr><th>Fecha / código</th><th>Cliente</th><th>Dirección</th><th>Pedido</th><th>Pago</th><th>Estado</th><th>Anuncio</th></tr></thead><tbody>${tarjetas || '<tr><td colspan="7">Todavía no hay pedidos.</td></tr>'}</tbody></table></div>
 ${linksHTML(req.get("host") || "importcap.squadraec.com")}
 ${resenasHTML(regs, bor, fmt)}
-${enlacesHTML()}
 ${sueltos.length ? `<div class="card"><b>Comprobantes sin pedido</b><p class="muted" style="margin:4px 0 0">Capturas que llegaron con un código que no está en la lista. Bórralas con 🗑️ si no sirven.</p>` + sueltos.map(s => `<div class="row">${esc(fmt(s.fecha))} · ${esc(s.datos.codigo)} · ${esc(s.datos.nombre)} · <a href="/admin/comprobante/${esc(s.archivo)}" target="_blank">ver</a> <button data-del="${esc(s.id)}" class="btn s del" aria-label="Borrar">🗑️</button></div>`).join("") + `</div>` : ""}</main>
 <script>
 const $ = s => document.querySelector(s);

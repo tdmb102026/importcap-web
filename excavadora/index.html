@@ -694,7 +694,6 @@ const CONFIG = {
       cuenta: { banco: "Banco Pichincha", tipo: "de ahorros", numero: "2207286479", titular: "Fernando Benítez", cedula: "1804770830" },
       // enlaces de cobro con monto fijo: se usan si el monto coincide y no ha pasado la fecha "hasta"; si no, se usa el enlace general de arriba
       enlaces: [
-        { monto: 5, hasta: "2026-12-11", url: "https://pagar.deuna.app/H92p/U2FsdGVkX1+znLHfONc/b3rlDu3w20x6Wrj5UXo3JWvhNKzmTvATNoakXBscTqWzb0Dv1qmDEQi3HCtjjdL4Il6F2EtB1LRmCWzskEVdTTv3/7VsRIOfaFCec11WV7lBCE5Nok/T0K9LdMS3JHS13w==" }
       ] }, // datos para transferir desde cualquier banco   // qr: "img/deuna-qr.png" · link: enlace de cobro de Deuna
     contraEntrega: { activo: true, anticipo: 5 }  // anticipo por Deuna para reservar (0 = sin anticipo)
   },
@@ -1112,7 +1111,7 @@ addEventListener("popstate", e => {
 
 /* enlaces de cobro actualizados desde el panel (si el servidor los tiene) */
 let ENL = {};
-fetch("/api/enlaces").then(r => r.ok ? r.json() : {}).then(j => { if (j && typeof j === "object") ENL = j; }).catch(() => {});
+if (false) fetch("/api/enlaces").then(r => r.ok ? r.json() : {}).then(j => { if (j && typeof j === "object") ENL = j; }).catch(() => {});
 
 /* pago con Deuna después del pedido */
 function showPay(d, c){
