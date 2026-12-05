@@ -190,6 +190,11 @@ footer a{color:var(--ink)}
 .reloj .ri{font-size:28px;line-height:1}
 .reloj b{color:#ffb3ad}
 .reloj .rt{font:900 26px var(--head);color:#ff8a7f;letter-spacing:.02em}
+#nieve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+body.navidad .topbar{background:linear-gradient(90deg,#b3121f,#7a0c14)!important;color:#fff!important;border-bottom:3px solid transparent;border-image:repeating-linear-gradient(45deg,#fff 0 8px,#d0101f 8px 16px) 3}
+body.navidad .topbar b{color:#ffe08a!important}
+body.navidad .bf{background:#b3121f;border-color:#fff;color:#fff}
+body.navidad .bf::before{content:"❄ "}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(12,26,16,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s}
 .sticky.on{transform:none}
 .sticky .in{max-width:560px;margin:0 auto;display:flex;gap:12px;align-items:center}
@@ -760,6 +765,30 @@ const pagoCorto = [P.deuna.activo ? "en línea" : "", P.contraEntrega.activo ? "
 $("#precioHero").textContent = money(base.precio);
 $("#stickyPrice").innerHTML = money(base.precio) + (envioGratis ? ' <small style="font:600 12px var(--sans);color:var(--muted)">envío incluido</small>' : "");
 /* la oferta se apaga sola cuando pasa la fecha "hasta" */
+if (CONFIG.oferta && CONFIG.oferta.hasta && Date.now() <= Date.parse(CONFIG.oferta.hasta) && /navidad/i.test(CONFIG.oferta.nombre || "")) {
+  document.body.classList.add("navidad");
+  /* nieve animada: liviana, no bloquea toques y se apaga si el celular pide menos movimiento */
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const cv = document.createElement("canvas"); cv.id = "nieve"; cv.setAttribute("aria-hidden", "true"); document.body.appendChild(cv);
+    const cx = cv.getContext("2d"); let W, H, cop = [];
+    const tam = () => { const r = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0); };
+    tam(); addEventListener("resize", tam);
+    const n = Math.min(60, Math.round(W / 9));
+    for (let i = 0; i < n; i++) cop.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.6, v: .4 + Math.random() * 1.1, f: Math.random() * 6.3, a: .5 + Math.random() * .5 });
+    const paso = () => {
+      if (!document.hidden) {
+        cx.clearRect(0, 0, W, H);
+        for (const c of cop) {
+          c.y += c.v; c.f += .015; c.x += Math.sin(c.f) * .5;
+          if (c.y > H + 5) { c.y = -5; c.x = Math.random() * W; }
+          cx.globalAlpha = c.a; cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(c.x, c.y, c.r, 0, 6.283); cx.fill();
+        }
+      }
+      requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  }
+}
 if (CONFIG.oferta && CONFIG.oferta.hasta && Date.now() > Date.parse(CONFIG.oferta.hasta)) CONFIG.oferta.activa = false;
 if (CONFIG.oferta && CONFIG.oferta.activa) {
   const n = CONFIG.oferta.nombre;
