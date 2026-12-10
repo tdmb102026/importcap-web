@@ -951,6 +951,8 @@ let touched = false;
 const qty = Object.fromEntries(PRODS.map((p,i) => [p.id, i ? 0 : 1]));
 /* enlace /excavadora/?combo: el carrito empieza con los 4 juguetes */
 if (MODO.has("combo") && CONFIG.combo && CONFIG.combo.precio) { PRODS.forEach(p => qty[p.id] = 1); touched = true; }
+/* enlace /excavadora/?pedir=volqueta (o bulldozer, tractor, excavadora): el carrito empieza solo con ese juguete */
+else if (PRODS.some(p => p.id === MODO.get("pedir"))) { PRODS.forEach(p => qty[p.id] = p.id === MODO.get("pedir") ? 1 : 0); touched = true; }
 $("#coll").innerHTML = PRODS.map(p => `<div class="prod"><div class="ph">${p.fotos.map((f,i) => `<img src="${f}" alt="${p.nombre}" loading="lazy">`).join("")}</div><div class="dots">${p.fotos.map(() => "<i></i>").join("")}</div><div class="in">${CONFIG.oferta && CONFIG.oferta.activa ? `<span class="bf">${CONFIG.oferta.nombre.toUpperCase()}</span>` : ""}<b>${p.nombre}</b><span class="sp">${p.specs}</span>${p.antes ? `<span class="an">Precio normal <s>${money(p.antes)}</s></span>` : ""}<span class="pr">${money(p.precio)}<small>${envioGratis ? "envío incluido" : ""}</small></span><button type="button" data-add="${p.id}">La quiero</button></div></div>`).join("");
 $("#coll").addEventListener("click", e => { const id = e.target.dataset && e.target.dataset.add; if (!id) return; if (!touched) PRODS.forEach(p => qty[p.id] = 0); touched = true; if (!qty[id]) qty[id] = 1; renderCart(); irA($("#pedido")); });
 function renderCart(){
