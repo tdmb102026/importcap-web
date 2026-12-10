@@ -676,6 +676,7 @@ const CONFIG = {
     { id: "tractor", nombre: "Tractor cargador RC", corto: "Tractor cargador", precio: 44.99, antes: 50, specs: "Pala que sube y baja · aleación", fotos: ["../img/pala-2.jpg", "../img/pala-1.jpg", "../img/pala-4.jpg"] }
   ],
   maxCantidad: 10,
+  combo: { precio: 160, nombre: "Combo 4 juguetes" }, // si el carrito tiene uno de cada modelo, cada juego completo cuesta "precio". precio: 0 = apagado
   // regalo por pedir rápido: cada visitante tiene sus propios minutos desde que entra por primera vez (no se reinician al volver).
   // regalo: "" = apagado. soloExcavadora: true = el regalo solo aplica si el pedido incluye la excavadora
   // precio por tiempo: cada visitante tiene "minutos" desde su primera visita para pedir a "precio"; después vale "antes" (precio normal).
@@ -948,6 +949,8 @@ if ($("#pains")) $("#pains").addEventListener("change", () => { $("#painmsg").te
 /* colección */
 let touched = false;
 const qty = Object.fromEntries(PRODS.map((p,i) => [p.id, i ? 0 : 1]));
+/* enlace /excavadora/?combo: el carrito empieza con los 4 juguetes */
+if (MODO.has("combo") && CONFIG.combo && CONFIG.combo.precio) { PRODS.forEach(p => qty[p.id] = 1); touched = true; }
 $("#coll").innerHTML = PRODS.map(p => `<div class="prod"><div class="ph">${p.fotos.map((f,i) => `<img src="${f}" alt="${p.nombre}" loading="lazy">`).join("")}</div><div class="dots">${p.fotos.map(() => "<i></i>").join("")}</div><div class="in">${CONFIG.oferta && CONFIG.oferta.activa ? `<span class="bf">${CONFIG.oferta.nombre.toUpperCase()}</span>` : ""}<b>${p.nombre}</b><span class="sp">${p.specs}</span>${p.antes ? `<span class="an">Precio normal <s>${money(p.antes)}</s></span>` : ""}<span class="pr">${money(p.precio)}<small>${envioGratis ? "envío incluido" : ""}</small></span><button type="button" data-add="${p.id}">La quiero</button></div></div>`).join("");
 $("#coll").addEventListener("click", e => { const id = e.target.dataset && e.target.dataset.add; if (!id) return; if (!touched) PRODS.forEach(p => qty[p.id] = 0); touched = true; if (!qty[id]) qty[id] = 1; renderCart(); irA($("#pedido")); });
 function renderCart(){
@@ -966,15 +969,18 @@ const payId = () => { const x = $("#pays input:checked"); return x ? x.dataset.i
 $("#pays").addEventListener("change", () => total());
 function calc(){
   const items = PRODS.filter(p => qty[p.id]).map(p => ({ ...p, n: qty[p.id] }));
-  const sub = Math.round(items.reduce((a, p) => a + p.precio * p.n, 0) * 100) / 100;
+  const bruto = items.reduce((a, p) => a + p.precio * p.n, 0);
+  const CB = CONFIG.combo || {}, juegos = CB.precio && !INTL ? Math.min(...PRODS.map(p => qty[p.id] || 0)) : 0;
+  const dcto = juegos ? Math.max(0, Math.round((PRODS.reduce((a, p) => a + p.precio, 0) - CB.precio) * juegos * 100) / 100) : 0;
+  const sub = Math.round((bruto - dcto) * 100) / 100;
   const env = INTL ? (CONFIG.internacional.envio || 0) : (CONFIG.envio.costo || 0);
   const tot = Math.round((sub + env) * 100) / 100, id = payId();
   const ahora = id === "deuna" ? tot : Math.min(ANT, tot);
-  return { items, sub, env, tot, cant: items.reduce((a, p) => a + p.n, 0), ahora, alRecibir: tot - ahora, pago: id, intl: INTL, envCotiza: INTL && CONFIG.internacional.envio == null };
+  return { items, sub, dcto, juegos, env, tot, cant: items.reduce((a, p) => a + p.n, 0), ahora, alRecibir: tot - ahora, pago: id, intl: INTL, envCotiza: INTL && CONFIG.internacional.envio == null };
 }
 function sumHTML(c){
   const envTxt = c.intl ? (c.envCotiza ? "Te lo cotizamos" : c.env ? money(c.env) : "Incluido") : CONFIG.envio.costo === 0 ? "Incluido" : CONFIG.envio.costo ? money(CONFIG.envio.costo) : "Por confirmar";
-  return c.items.map(p => `<div><span>${p.corto} × ${p.n}</span><span>${money(p.precio * p.n)}</span></div>`).join("") + `<div><span>Envío</span><span>${envTxt}</span></div><div class="tot"><span>Total</span><span>${money(c.tot)}</span></div>` +
+  return c.items.map(p => `<div><span>${p.corto} × ${p.n}</span><span>${money(p.precio * p.n)}</span></div>`).join("") + (c.dcto ? `<div style="color:#7bd88f"><span>🎁 ${CONFIG.combo.nombre}${c.juegos > 1 ? " × " + c.juegos : ""} (${money(CONFIG.combo.precio)})</span><span>−${money(c.dcto)}</span></div>` : "") + `<div><span>Envío</span><span>${envTxt}</span></div><div class="tot"><span>Total</span><span>${money(c.tot)}</span></div>` +
     (c.ahora ? `<div><span>Pagas ahora</span><span>${money(c.ahora)}</span></div>` : "") +
     (c.alRecibir ? `<div><span>Pagas al recibir</span><span>${money(c.alRecibir)}</span></div>` : "");
 }
@@ -983,7 +989,7 @@ function total(){
   $("#sum").innerHTML = sumHTML(c);
   $("#sendSub").textContent = "Total " + money(c.tot);
   $("#fTotal").value = money(c.tot); $("#fCant").value = c.cant; $("#fAhora").value = money(c.ahora);
-  $("#fProductos").value = c.items.map(p => `${p.n} × ${p.corto}`).join(", ");
+  $("#fProductos").value = c.items.map(p => `${p.n} × ${p.corto}`).join(", ") + (c.dcto ? ` (${CONFIG.combo.nombre}${c.juegos > 1 ? " × " + c.juegos : ""} a ${money(CONFIG.combo.precio)})` : "");
   if (c.cant) $("#carterr").style.display = "none";
 }
 renderCart();
