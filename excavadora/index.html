@@ -671,16 +671,16 @@ const CONFIG = {
   whatsapp: "593968428316",
   productos: [
     { id: "excavadora", nombre: "Excavadora RC 11 canales", corto: "Excavadora", precio: 49.99, antes: 70, specs: "11 canales · gira 680° · luces y sonido", fotos: ["img/estudio.jpg", "../img/excavadora-1.jpg", "img/excava.jpg"] },
-    { id: "volqueta", nombre: "Volqueta RC", corto: "Volqueta", precio: 44.99, antes: 55, specs: "Volteo real · batería recargable", fotos: ["../img/volquete-1.jpg", "../img/volquete-2.jpg", "../img/volquete-3.jpg"] },
-    { id: "bulldozer", nombre: "Bulldozer RC", corto: "Bulldozer", precio: 44.99, antes: 55, specs: "9 canales · aleación · luces y sonido", fotos: ["../img/topadora-2.jpg", "../img/topadora-1.jpg", "../img/topadora-3.jpg"] },
-    { id: "tractor", nombre: "Tractor cargador RC", corto: "Tractor cargador", precio: 44.99, antes: 55, specs: "Pala que sube y baja · aleación", fotos: ["../img/pala-2.jpg", "../img/pala-1.jpg", "../img/pala-4.jpg"] }
+    { id: "volqueta", nombre: "Volqueta RC", corto: "Volqueta", precio: 44.99, antes: 50, specs: "Volteo real · batería recargable", fotos: ["../img/volquete-1.jpg", "../img/volquete-2.jpg", "../img/volquete-3.jpg"] },
+    { id: "bulldozer", nombre: "Bulldozer RC", corto: "Bulldozer", precio: 44.99, antes: 50, specs: "9 canales · aleación · luces y sonido", fotos: ["../img/topadora-2.jpg", "../img/topadora-1.jpg", "../img/topadora-3.jpg"] },
+    { id: "tractor", nombre: "Tractor cargador RC", corto: "Tractor cargador", precio: 44.99, antes: 50, specs: "Pala que sube y baja · aleación", fotos: ["../img/pala-2.jpg", "../img/pala-1.jpg", "../img/pala-4.jpg"] }
   ],
   maxCantidad: 10,
   // regalo por pedir rápido: cada visitante tiene sus propios minutos desde que entra por primera vez (no se reinician al volver).
   // regalo: "" = apagado. soloExcavadora: true = el regalo solo aplica si el pedido incluye la excavadora
   // precio por tiempo: cada visitante tiene "minutos" desde su primera visita para pedir a "precio"; después vale "antes" (precio normal).
   // productos: ids a los que aplica. minutos: 0 = apagado
-  precioReloj: { minutos: 120, productos: ["excavadora"] },
+  precioReloj: { minutos: 120, productos: ["excavadora", "volqueta", "bulldozer", "tractor"] },
   regaloRapido: { regalo: "stickers de la colección Importcap", minutos: 30, soloExcavadora: false },
   oferta: { activa: true, nombre: "Navidad", emoji: "🎄", hasta: "2026-12-24T23:59:59-05:00" }, // sello de oferta + cuenta regresiva hasta esa fecha (hora de Ecuador). Al pasar la fecha la cuenta y los sellos se ocultan solos
   precioAntes: null,                       // ej. 60 para mostrar $60 tachado (solo si es real)
@@ -1324,7 +1324,7 @@ $("#mCambiar").onclick = () => eligeMetodo(null);
 /* precio por 1 hora: muestra el reloj y, al llegar a cero, el producto pasa a su precio normal de verdad */
 (function(){
   if (!PR_FIN || !PR_PROD.length) return;
-  const nombres = PR_PROD.map(p => p.corto.toLowerCase()).join(" y "), dd = x => String(x).padStart(2, "0");
+  const nombres = PR_PROD.length > 1 ? "toda la colección" : "la " + PR_PROD[0].corto.toLowerCase(), dd = x => String(x).padStart(2, "0");
   const vence = () => {
     ["#relojHero", "#relojPedido", "#stickyReloj"].forEach(i => $(i).hidden = true);
     ["#cuentaHero", "#cuentaPedido"].forEach(i => $(i).hidden = true);
@@ -1342,7 +1342,7 @@ $("#mCambiar").onclick = () => eligeMetodo(null);
     const r = PR_FIN - Date.now();
     if (r <= 0) { clearInterval(iv); precioNormal(); return vence(); }
     const hh = Math.floor(r / 36e5), t = (hh ? hh + ":" : "") + `${dd(Math.floor(r / 6e4) % 60)}:${dd(Math.floor(r / 1e3) % 60)}`;
-    const html = `<span class="ri">⏰</span><div>Tu precio de <b>${money(PR_OFERTA[0])}</b> por la ${nombres} dura solo <span class="rt">${t}</span><br>Después vuelve a su precio normal de <b>${money(PR_PROD[0].antes)}</b>.</div>`;
+    const html = `<span class="ri">⏰</span><div>${PR_PROD.length > 1 ? `Tus precios de oferta (excavadora a <b>${money(PR_OFERTA[0])}</b>, los demás a <b>${money(PR_OFERTA[1])}</b>) duran solo <span class="rt">${t}</span><br>Después vuelven a su precio normal: <b>${money(PR_PROD[0].antes)}</b> y <b>${money(PR_PROD[1].antes)}</b>.` : `Tu precio de <b>${money(PR_OFERTA[0])}</b> por ${nombres} dura solo <span class="rt">${t}</span><br>Después vuelve a su precio normal de <b>${money(PR_PROD[0].antes)}</b>.`}</div>`;
     $("#relojHero").hidden = false; $("#relojHero").innerHTML = html;
     $("#relojPedido").hidden = false; $("#relojPedido").innerHTML = html;
     $("#stickyReloj").hidden = false; $("#stickyReloj").textContent = `⏰ A ${money(PR_OFERTA[0])} solo por ${t}`;
